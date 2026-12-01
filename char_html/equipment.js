@@ -210,6 +210,12 @@ window.EQUIPMENT_OVERRIDE = {
       set4:{mag:{v:20,zone:'always'},critResDmg:{v:20,zone:'always'},dmgReduction:{v:15,zone:'cond',cond:'공격 받을 시, 인접한 대상 기준 최대치 — 거리가 1칸 멀어질 때마다 5%씩 감소'},dmgIncrease:{v:15,zone:'cond',cond:'공격 시 대상이 받는 피해 증가, 인접한 대상 기준 최대치 — 거리가 1칸 멀어질 때마다 5%씩 감소'}}, set4desc:'주문력/받는 치명타 피해 감소 +20%(상시). 공격 받을 시 받는 피해 -15%, 공격 시 대상이 받는 피해 +15%. 이 효과는 인접한 대상에게 최대치로 적용되며, 거리가 1칸 멀어질 때마다 5%씩 수치 감소(최대 15%).',
       pieces:{투구:{name:'VA 브륀힐드 날개',maxStar:6, pieceStat:'critResDmg', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}, 갑옷:{name:'VA 브륀힐드 갑옷',maxStar:6, pieceStat:'hp', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}, 장갑:{name:'VA 브륀힐드 장갑',maxStar:6, pieceStat:'magPen', pieceStars:{6:10}}, 신발:{name:'VA 브륀힐드 부츠',maxStar:6, pieceStat:'critResChance', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}}
     },
+    ARM28: {name:'마족의 여왕', grade:'전설',
+      weightClassOnly:'라이트',
+      set2:{hp:{v:15,zone:'village'},mag:{v:15,zone:'village'}}, set2desc:'최대 체력/주문력 +15%.',
+      set4:{magPen:{v:20,zone:'always'},dmgIncrease:{v:20,zone:'always'},dmgReduction:{v:10,zone:'always'}}, set4desc:'마법 관통/주는 피해 +20%, 받는 피해 -10%(상시). 적 공격 후 주위 4칸 내에 적이 있다면 "여왕의 장막"(최대 체력의 25% 보호막, 2턴 지속, 해제 불가)을 얻고, 같은 권능을 가진 아군이 있다면 동일한 보호막 부여(쿨타임 2턴) — 보호막은 스탯 합계에 미반영.',
+      pieces:{투구:{name:'마족 여왕의 서클릿',maxStar:6, pieceStat:'critResDmg', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}, 갑옷:{name:'마족 여왕의 망토',maxStar:6, pieceStat:'hp', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}, 장갑:{name:'마족 여왕의 토시',maxStar:6, pieceStat:'mag', pieceStars:{6:15}}, 신발:{name:'마족 여왕의 구두',maxStar:6, pieceStat:'critResChance', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}}
+    },
   },
 
   // ── 악세사리 ────────────────────────────────────────────────────
