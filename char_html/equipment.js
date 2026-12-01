@@ -303,6 +303,7 @@ window.EQUIPMENT_OVERRIDE = {
     RUNE23: {name:'빛', grade:'유일룬', slots:{1:[{k:'atk',v:10,pct:true},{k:'critDmg',v:2.7,pct:true}],2:[{k:'critDmg',v:7.2,pct:true},{k:'aoeDmgIncrease',v:2.7,pct:true}],3:[{k:'hp',v:5,pct:true},{k:'critResDmg',v:9,pct:true}],4:[{k:'hp',v:5,pct:true},{k:'critResDmg',v:9,pct:true}],5:[{k:'shieldGive',v:6,pct:true},{k:'hp',v:5,pct:true}],6:[{k:'healTake',v:4.5,pct:true},{k:'shieldTake',v:4.5,pct:true},{k:'skillDmgIncrease',v:3,pct:true}]}, setEffect:[{k:'atk',v:3,pct:true}]},
     RUNE24: {name:'카이', grade:'유일룬', slots:{1:[{k:'atk',v:30,pct:false},{k:'atk',v:10,pct:true}],2:[{k:'atk',v:80,pct:false},{k:'phys',v:4.5,pct:true}],3:[{k:'hp',v:8,pct:true},{k:'critResDmg',v:3.6,pct:true}],4:[{k:'hp',v:5,pct:true},{k:'critResDmg',v:9,pct:true}],5:[{k:'dotDmgReduction',v:7.5,pct:true},{k:'hp',v:5,pct:true}],6:[{k:'hp',v:81,pct:false},{k:'shieldTake',v:5,pct:true},{k:'skillDmgIncrease',v:3,pct:true}]}, setEffect:[{k:'atk',v:1,pct:true},{k:'hp',v:2,pct:true}]},  // VI 체력 81은 추정값(인게임 표시 0 — 다른 옵션과 함께 붙는 체력 고정치 패턴 81 적용, 정확한 값 확인되면 정정)
     RUNE25: {name:'베타', grade:'유일룬', slots:{1:[{k:'crit',v:3.75,pct:true},{k:'magPen',v:7.5,pct:true}],2:[{k:'magPen',v:7.5,pct:true},{k:'hp',v:5,pct:true}],3:[{k:'hp',v:5,pct:true},{k:'critResDmg',v:9,pct:true}],4:[{k:'hp',v:5,pct:true},{k:'critResDmg',v:9,pct:true}],5:[{k:'mag',v:10,pct:true},{k:'basicAtkDmgIncrease',v:3.6,pct:true}],6:[{k:'mag',v:5,pct:true},{k:'skillDmgIncrease',v:3,pct:true}]}, setEffect:[{k:'mag',v:2,pct:true},{k:'magPen',v:1.5,pct:true}]},
+    RUNE26: {name:'어둠', grade:'유일룬', slots:{1:[{k:'magPen',v:7.5,pct:true},{k:'aoeDmgIncrease',v:4.5,pct:true}],2:[{k:'critDmg',v:4.5,pct:true},{k:'hp',v:5,pct:true}],3:[{k:'critResDmg',v:18,pct:true}],4:[{k:'hp',v:5,pct:true},{k:'hp',v:136,pct:false}],5:[{k:'mag',v:10,pct:true},{k:'mag',v:30,pct:false}],6:[{k:'mag',v:5,pct:true},{k:'skillDmgIncrease',v:3,pct:true}]}, setEffect:[{k:'mag',v:3,pct:true}]},
   },
 
   // ── 룬 프리셋 (배열 값은 룬 코드) ──────────────────────────────────
@@ -317,6 +318,7 @@ window.EQUIPMENT_OVERRIDE = {
     '올빛': ['RUNE23','RUNE23','RUNE23','RUNE23','RUNE23','RUNE23'],
     '올카이': ['RUNE24','RUNE24','RUNE24','RUNE24','RUNE24','RUNE24'],
     '올베타': ['RUNE25','RUNE25','RUNE25','RUNE25','RUNE25','RUNE25'],
+    '올어둠': ['RUNE26','RUNE26','RUNE26','RUNE26','RUNE26','RUNE26'],
   },
 
   // ── 구조 상수 ────────────────────────────────────────────────────
