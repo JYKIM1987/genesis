@@ -1584,6 +1584,7 @@ function sortedAccessoryNames(){
 // 악세사리 스킬 스탯(현재 성급 + 중첩 반영). skill.stack({maxStack})이 있으면 statByStar 값은 1중첩당 값이라
 // 중첩 수만큼 곱한다(계산기_적용원칙.md 5장 "중첩 수치는 1중첩당" 원칙). stack 인자를 생략하면 최대 중첩 기준
 // (드롭다운 미리보기·MAX 세팅용). statByStar에 해당 성급이 없으면 ★1 → 빈 객체 순으로 폴백.
+// 같은 스킬에 중첩과 무관한 효과가 같이 있으면 그 몫은 skill.fixedByStar에 두고, 중첩 수를 곱하지 않고 더한다.
 function accMaxStack(acc){ return (acc && acc.skill && acc.skill.stack) ? acc.skill.stack.maxStack : 0; }
 // 악세사리 성급 — starStats에 실제로 있는 성급만 고를 수 있다(일부 성급만 확보된 악세는 1·4각처럼 띄엄띄엄).
 function accStars(acc){ return Object.keys(acc.starStats).map(Number).sort((a,b) => a-b); }
@@ -1631,13 +1632,24 @@ function setAccMode(i, v){
 function accSkillStatAt(acc, star, stack, modes){
   if(!acc || !acc.skill) return {};
   if(acc.skill.modes) return accModesStatAt(acc, star, modes || accDefaultModes(acc));
-  if(!acc.skill.statByStar) return {};
-  const base = acc.skill.statByStar[star] || acc.skill.statByStar[1] || {};
-  if(!acc.skill.stack) return base;
-  const n = (stack==null) ? acc.skill.stack.maxStack : Math.max(0, Math.min(stack, acc.skill.stack.maxStack));
-  const out = {};
-  for(const [k,e] of Object.entries(base)){ if(e) out[k] = Object.assign({}, e, {v:+(e.v*n).toFixed(2), cond:(e.cond||'')+(e.cond?' — ':'')+n+'중첩'}); }
-  return out;
+  let out = {};
+  if(acc.skill.statByStar){
+    const base = acc.skill.statByStar[star] || acc.skill.statByStar[1] || {};
+    if(!acc.skill.stack) out = base;
+    else {
+      const n = (stack==null) ? acc.skill.stack.maxStack : Math.max(0, Math.min(stack, acc.skill.stack.maxStack));
+      for(const [k,e] of Object.entries(base)){ if(e) out[k] = Object.assign({}, e, {v:+(e.v*n).toFixed(2), cond:(e.cond||'')+(e.cond?' — ':'')+n+'중첩'}); }
+    }
+  }
+  // skill.fixedByStar — 중첩과 무관한 스킬 효과(예: 상시 범위 피해 증가). stack이 있어도 곱하지 않고 그대로 더한다.
+  if(!acc.skill.fixedByStar) return out;
+  const fixed = acc.skill.fixedByStar[star] || acc.skill.fixedByStar[1] || {};
+  const merged = Object.assign({}, out);
+  for(const [k,e] of Object.entries(fixed)){
+    if(!e) continue;
+    merged[k] = merged[k] ? Object.assign({}, merged[k], {v:+(merged[k].v + e.v).toFixed(2)}) : e;
+  }
+  return merged;
 }
 // 악세사리 설명(desc/skill.desc)에 박혀있는 성급 범위 표기를 현재 선택된 성급의 실제 값으로 치환한다(2026-07-24 신설).
 // "?"를 열어둔 채 성급 슬라이더를 조작해도 설명 내용이 그 성급에 맞게 바뀌도록 하기 위함 — 단, 실제로
