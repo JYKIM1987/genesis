@@ -59,7 +59,7 @@ window.EQUIPMENT_OVERRIDE = {
   ARMOR_SETS: {
     ARM01: {name:'인도자', grade:'전설',
       set2:{hp:{v:15,zone:'village'},atk:{v:15,zone:'village'}}, set2desc:'최대 체력 +15%, 공격력 +15%.',
-      set4:{phys:{v:20,zone:'always'},crit:{v:20,zone:'always'}}, set4desc:'물리 관통/치명타 확률 +20%(상시). 공격 시 치명타 발생하면 보호막 획득(치명타 확률 1%당 최대 체력 0.2%, 해제불가).',
+      set4:{phys:{v:20,zone:'always'},crit:{v:20,zone:'always'}}, set4desc:'물리 관통/치명타 확률 +20%(상시). 공격 시 치명타 발생하면 보호막 획득(치명타 확률 1%당 최대 체력 0.3%, 보호막 증가량이 0% 미만이면 0으로 적용, 해제불가).',
       pieces:{투구:{name:'인도자의 가면',maxStar:6, pieceStat:'critResDmg', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}, 갑옷:{name:'인도자의 망토',maxStar:6, pieceStat:'hp', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}, 장갑:{name:'인도자의 보호대',maxStar:6, pieceStat:'phys', pieceStars:{6:10}}, 신발:{name:'인도자의 부츠',maxStar:6, pieceStat:'critResChance', pieceStars:{1:0,2:2,3:4,4:6,5:8,6:10}}}
     },
     ARM02: {name:'검은 까마귀', grade:'전설',
