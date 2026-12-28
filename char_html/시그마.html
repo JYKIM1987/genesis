@@ -371,13 +371,12 @@ const WEAPONS = {
 const CHARACTERS = {
   '시그마': {
     charOrder: 14,
-    baseCritAssumed: true,
     weightClass: '미디엄',
     weaponName: '벨라돈나',
     classes: [
       {
         id: '위도우메이커',
-        baseCrit: 5,
+        baseCrit: 10,
         stat: {
           atk: { v: 40, zone: 'always' }
         },
@@ -393,7 +392,7 @@ const CHARACTERS = {
       {
         id: '나이트셰이드',
         resist: [ { name: '클래스 패시브 봉쇄 불가' } ],
-        baseCrit: 5,
+        baseCrit: 10,
         stat: {
           atk: { v: 30, zone: 'always' },
           critResChance: { v: 20, zone: 'always' },
@@ -407,7 +406,7 @@ const CHARACTERS = {
         id: '섀도우 오퍼레이터',
         resist: [ { name: '스킬 제어 효과 면역' } ],
         extraAction: [ { type: '추가턴', cond: '턴 종료 시 인접한 적 유닛이 없고 이번 턴에 적을 공격하지 않았다면(턴당 1회)' } ],
-        baseCrit: 5,
+        baseCrit: 10,
         stat: {
           atk: { v: 30, zone: 'always' },
           dmgReduction: { v: 30, zone: 'always' }
